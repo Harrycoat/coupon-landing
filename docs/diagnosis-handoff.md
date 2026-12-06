@@ -1,24 +1,42 @@
-# Encore 1차 무료 진단 - 오늘 마감 및 다음 작업
+# Encore 1차 무료 진단 - Places API 연결 인수인계
 
-## 확정 범위
-- 홈페이지: 매장명·지역·이메일 입력 → 화면에서 즉시 1차 결과 확인.
-- 신청 정보와 생성된 결과는 harry@encoremarketingsystem.com으로 함께 발송해 후속 영업에 활용.
-- 별도 DB 저장 없음. 이메일은 URL에 넣지 않으며, 페이지 이동을 위한 일시적인 브라우저 세션 값만 사용하고 다음 페이지에서 삭제.
-- 2차는 소유자가 수동으로 진행. 홈페이지에 2차 신청/자동 조회 기능을 만들지 않음.
-- 별도 Google Places API 연결은 보류. 사용자가 Gemini 무료 서비스를 데이터원으로 설명했으며 정확한 서비스 주소·자동 호출 방법은 아직 제공되지 않음.
+## 현재 확정 흐름
+- 매장명·지역·이메일 입력 → 공개 매장 후보를 주소로 확인·선택 → 화면에서 실제 1차 결과 확인.
+- 별도 신청 DB 없음. 이메일은 URL에 넣지 않으며 페이지 이동용 sessionStorage 값은 다음 페이지에서 삭제.
+- 홈페이지의 2차 신청·자동 내부 실적 조회는 제외. 소유자가 수동 처리.
+- 최신 사용자 지시: 1차는 Google Places API(New) 사용. GBP 관리자 권한·심사 대기와 별도.
 
-## 구현 상태
-- 승인된 메인 문구·반응형 화면·업종별 스마트폰 예시 전환·T-MART/Amen 참고 링크 구현.
-- 메인 폼은 1차만 남김. 이름·지역은 같은 출처의 진단 페이지로 전달, 이메일은 일시적인 sessionStorage로 전달.
-- 진단 페이지의 FormSubmit 이동 제거. 실제 조회·메일 발송이 미연결인 상태를 명시하고 제출은 비활성화. 빈 결과는 조회 대기로 표시.
-- 진단서 샘플은 1차만 노출. 샘플은 가상 데이터로 실제 조회와 구분.
-- 운영 병합/배포는 하지 않음. feature/free-store-diagnosis 브랜치, PR #6 및 Vercel Preview에서 작업.
+## 새 구현
+- api/diagnosis.js: 기존 백엔드와 독립된 Vercel Node 함수.
+- lib/diagnosis.cjs: 후보 검색(최대5개, 최소필드), 서버서명 매장 선택(15분 만료), 상세 조회, 확인된 공개정보 반환, 고정 수신처 SMTP 발송.
+- diagnosis-client.js + free-diagnosis.html: 준비 상태 확인, 신청 입력 검증, 매장 선택, 결과와 출처/리뷰 저작자 표시. innerHTML로 API·입력 텍스트를 넣지 않음.
+- 조회 없는 값은 null/확인되지 않음. 사진은 반환된 일부 개수. 리뷰는 관련성 기준 일부 표본. 공식 노출점수·순위·답글률·내부실적을 만들지 않음.
+- 메일 실패가 조회 결과를 숨기지 않음. accepted는 SMTP 서버 접수이며 수신함 도착 보장은 아님.
+- 메일에는 신청자 제공 정보와 Google 지도 확인 링크를 포함. Google 데이터의 보관/재배포 제한 때문에 원문 리뷰·사진·수치 스냅샷은 이메일에 복제하지 않음. 사용자가 요청한 전체 보고서 이메일 보관은 허용 범위 확인 전 미구현.
+- 테스트는 모의 응답/발송기만 사용. 실 Google 호출·SMTP 발송·과금 활성화·운영 병합은 하지 않음.
 
-## 다음 작업의 선행 조건
-1. 사용 중인 Gemini 서비스의 정확한 주소와 홈페이지 자동 연결 가능 여부 확인. 일반 대화 결과를 검증 없이 실데이터로 취급하지 않음.
-2. 수신 메일함으로 발송할 서버용 메일 설정 결정. 현재 Vercel 프로젝트에 조회/발송 환경 설정 없음. API/SMTP 키나 비밀번호를 채팅·보고서·저장소에 남기지 않음.
-3. 결과 생성 및 메일 발송을 각각 검증. 메일 실패가 고객 결과를 숨기거나 성공으로 표시되지 않도록 설계.
-4. 설정이 준비되면 실제 1건 조회·화면 결과·앵콜 수신 메일의 동일성을 확인. 필요한 과금 활성화와 운영 배포는 사전 승인.
+## 서버 환경 설정 (아직 없음, 값을 문서/저장소/채팅에 기록하지 않음)
+- DIAGNOSIS_ENABLED=true: 명시적 활성화. 기본은 false.
+- GOOGLE_PLACES_API_KEY: Places API(New)로 사용 제한한 서버 키. 브라우저·URL에 노출 금지.
+- DIAGNOSIS_SIGNING_SECRET: 32자 이상 임의 비밀값, 매장 선택 검증용.
+- SMTP_HOST / SMTP_PORT(465 또는587) / SMTP_USER / SMTP_PASS / SMTP_FROM(메일주소).
+- DIAGNOSIS_ALLOWED_ORIGIN: 선택. 기본은 현재 배포의 https://Host. 로컬 HTTP 시험 시에만 로컬 origin 지정.
+- 고정 수신처: harry@encoremarketingsystem.com. 요청에서 수신 주소를 받지 않음.
+
+## 활성화 전 남은 작업
+1. 사용자가 승인한 Google Cloud 프로젝트에서 Places API(New)·결제 상태·SKU별 할당량 확인. Text Search는 Pro 필드, 상세 요청에는 리뷰가 포함되어 상위 SKU 과금 가능. 별도 GBP 심사 불필요와 무료 무제한은 다른 개념.
+2. 쿼터·요청 제한을 Google Cloud/Vercel 방화벽에서 설정. Origin·서명 검증은 비용 공격 방어용 전역 rate limit 대체가 아님. 관련 환경설정/비용 승인 전 ENABLED를 켜지 않음.
+3. 기존 메일 계정의 서버 발송 설정. 메일 제공자의 앱 비밀번호/OAuth 정책에 맞춰 별도 확인. SMTP 계정 비밀번호 변경 없음.
+4. 정적 사이트의 개인정보/이용약관과 Places 사용 조건 정합성 확인, 리뷰·사진 등 Google 데이터의 이메일 보관 요청은 범위 별도 확인.
+5. 실제 검색1회·선택·조회·고객 화면 및 앵콜 메일 수신 검증. API 실패/SMTP 실패·모바일도 확인.
+6. PR #6 미리보기 확인 후 운영 반영 승인.
 
 ## 보존 대상
-backend, 관리자 인증, Google 관리 연동, 매장 DB, 예약, 쿠폰 및 vercel.json 변경 금지. 아멘/T-MART 사이트는 링크로만 연결.
+encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예약, 쿠폰, vercel.json 변경 없음. 아멘/T-MART는 링크로만 연결.
+
+## 공식 기술 근거
+- https://developers.google.com/maps/documentation/places/web-service/text-search
+- https://developers.google.com/maps/documentation/places/web-service/place-details
+- https://developers.google.com/maps/documentation/places/web-service/policies
+- https://developers.google.com/maps/documentation/places/web-service/usage-and-billing
+- https://nodemailer.com/smtp
