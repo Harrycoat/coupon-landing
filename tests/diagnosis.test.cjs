@@ -80,3 +80,10 @@ test('readiness percent uses disclosed weighted checklist, not an invented conve
     assert.equal(r.parts[4].earned, expected);
   }
 });
+
+test('production burst limit stops repeated paid searches before upstream and expires without persistent storage', async () => {
+  let time = 1000000; const h = harness({ config: { ...env, VERCEL_ENV: 'production' }, clock: () => time });
+  for (let i = 0; i < 12; i++) assert.equal((await h.run({ ...lead, action: 'search' })).code, 200);
+  const limited = await h.run({ ...lead, action: 'search' }); assert.equal(limited.code, 429); assert.equal(h.calls.length, 12);
+  time += 60001; assert.equal((await h.run({ ...lead, action: 'search' })).code, 200);
+});

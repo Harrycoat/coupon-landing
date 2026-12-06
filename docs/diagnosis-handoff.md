@@ -85,3 +85,10 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - Removed the unnecessary stage-two-report.html / stage-two-report.js builder. No existing customer entry points linked to it.
 - Added default six-row table directly inside followup-panel: item / actual figures (to be checked after approval) / illustrative Encore proposals. Clearly labelled as scope guidance, not a completed result or promised improvement.
 - Kept three-step request/approval/free-report guide and existing contact-consent/email flow. No extra API calls or data storage.
+
+
+## Production rollout preparation
+- User explicitly requested main-domain launch. Existing production rollback candidate: dpl_HEVP53Y7XJAfeWb2J2F9fYWRZQqr / main a21dfa9. PR #6 contains homepage/diagnosis files only; no backend/store app changes.
+- Added diagnosis-specific privacy disclosure without changing existing SMS terms.
+- Added in-memory production burst control: 12 valid POST requests per source per minute, 60 per warm instance/minute. Hash source identifiers; do not persist. This is not a global rate limiter or billing ceiling; Google quotas remain separate. No paid firewall resource added.
+- Credentials are extended to production using environment metadata edits; secret values are neither retrieved nor recorded. Production DIAGNOSIS_ENABLED is separate from branch-only Preview flag.
