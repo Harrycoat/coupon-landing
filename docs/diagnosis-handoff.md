@@ -49,3 +49,11 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - Stage-one notification now includes Encore action recommendations; Google raw review text/photo/metric snapshots remain excluded. This is not a full emailed copy of the on-screen Google dataset.
 - Existing live lookup and SMTP delivery were confirmed by user screenshots before this update. New assessment/followup paths verified by 13 mocked server tests and mocked DOM interaction checks; live stage-two delivery still needs verification.
 - Production remains unchanged. Preview envs include Places key, signing secret, SMTP settings and branch-specific DIAGNOSIS_ENABLED. No credential values recorded.
+
+
+## Readiness percentage and conversion layout
+- Added Encore checklist percentage: phone/hours/website 20 each, rating/5*25, review count 0/1/30/100 boundaries 0/5/10/15. Round only final sum. Unconfirmed values score zero with explicit uncertainty; this is not Google score, conversion, rank or ROI.
+- Added text-labelled three-state overview (confirmed basics, conversion-path check, review/revisit unknown). No fabricated loss percentage or poor-state red flag for unknown data.
+- Top report CTA anchors to lower followup form; existing mail/consent flow unchanged. Reply-management status is explicitly stage-two scope subject to accessible reviews and period. No new free/no-sales-contact promises.
+- Print/PDF button invokes browser print. A4 stylesheet prints Encore analysis with source reference/calculation rubric, excludes contact forms, raw Google review/photo/metric section and controls. Page count depends on content and browser; no guaranteed two-page output.
+- Verification: 14 mocked server tests plus DOM checks for percentage, traffic-light labels, anchor, print invocation and stage-two form. Physical print/PDF pagination and new live screenshots have not been verified. Production unchanged.

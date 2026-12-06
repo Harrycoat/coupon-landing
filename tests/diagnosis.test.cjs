@@ -62,3 +62,21 @@ test('followup SMTP failure is not reported as successful application', async ()
   assert.equal(r.code, 502); assert.equal(r.body.success, false);
   assert(!JSON.stringify(r.body).includes('private SMTP'));
 });
+
+test('readiness percent uses disclosed weighted checklist, not an invented conversion estimate', () => {
+  const complete = { ...detail, rating: 4.5, userRatingCount: 203 };
+  const a = makeDiagnosis(complete, 1000000).assessment;
+  assert.equal(a.readiness.percent, 98);
+  assert.equal(a.readiness.parts.reduce((n, p) => n + p.max, 0), 100);
+  assert.equal(makeDiagnosis({ ...complete, websiteUri: undefined }, 1000000).assessment.readiness.percent, 78);
+  assert.equal(makeDiagnosis({ id: 'missing' }, 1000000).assessment.readiness.percent, 0);
+  assert(a.readiness.rubric.includes('미확인'));
+  assert(a.readiness.caveat.includes('전환'));
+  assert(a.checks.some(c => c.title.includes('답글') && c.status === '2차 확인 대상'));
+  assert.equal(a.signals[0].tone, 'green');
+  assert.equal(a.signals[2].tone, 'neutral');
+  for (const [count, expected] of [[0,0],[1,5],[29,5],[30,10],[99,10],[100,15]]) {
+    const r = makeDiagnosis({ ...complete, userRatingCount: count }, 1000000).assessment.readiness;
+    assert.equal(r.parts[4].earned, expected);
+  }
+});

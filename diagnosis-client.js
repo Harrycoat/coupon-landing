@@ -18,6 +18,16 @@
   function render(data, lead) {
     const a = data.diagnosis.assessment;
     $('assessment-title').textContent = a.headline; $('assessment-method').textContent = a.method;
+    document.body.classList.add('report-ready');
+    $('assessment-store').textContent = data.diagnosis.name;
+    $('assessment-date').textContent = '조회 시각: ' + new Date(data.diagnosis.fetchedAt).toLocaleString('ko-KR');
+    $('readiness-percent').textContent = a.readiness.percent + '%'; $('readiness-progress').value = a.readiness.percent;
+    $('print-rubric').textContent = a.readiness.rubric; $('readiness-caveat').textContent = a.readiness.caveat; $('readiness-rubric').textContent = a.readiness.rubric;
+    $('readiness-parts').replaceChildren();
+    for (const p of a.readiness.parts) $('readiness-parts').append(el('li', p.label + ': ' + Number(p.earned.toFixed(1)) + ' / ' + p.max + '점'));
+    $('readiness-signals').replaceChildren();
+    for (const c of a.signals) { const box = el('article', undefined, 'signal signal-' + c.tone); box.append(el('strong', c.title), el('span', c.status), el('p', c.detail, 'hint')); $('readiness-signals').append(box); }
+    const source = url(data.diagnosis.mapsUri); $('print-maps-source').hidden = !source; if (source) $('print-maps-source').href = source;
     $('assessment-checks').replaceChildren();
     for (const c of a.checks) { const box = el('div', undefined, 'metric'); box.append(el('span', c.title), el('strong', c.status), el('p', c.evidence, 'hint')); $('assessment-checks').append(box); }
     $('assessment-strengths').replaceChildren();
@@ -59,7 +69,7 @@
     for (const id of ['store', 'region', 'email']) $(id).value = $(id).value.trim();
     if (!form.reportValidity()) return;
     const lead = { storeName: $('store').value, region: $('region').value, email: $('email').value, consent: $('consent').checked, website: $('website').value };
-    const version = ++generation; followup = null; $('assessment-panel').hidden = true; $('followup-panel').hidden = true; pending(true); $('diagnosis-result').hidden = true; $('recommendation-panel').hidden = true; $('candidate-panel').hidden = true; notice('매장을 검색하고 있습니다.');
+    const version = ++generation; followup = null; document.body.classList.remove('report-ready'); $('assessment-panel').hidden = true; $('followup-panel').hidden = true; pending(true); $('diagnosis-result').hidden = true; $('recommendation-panel').hidden = true; $('candidate-panel').hidden = true; notice('매장을 검색하고 있습니다.');
     try {
       const data = await api({ ...lead, action: 'search' }); if (version !== generation) return;
       $('candidates').replaceChildren(); $('candidate-attributions').replaceChildren();
@@ -68,7 +78,8 @@
     } catch (e) { notice(e.name === 'TimeoutError' ? '검색 응답이 지연되고 있습니다. 다시 시도해 주세요.' : e.message); }
     finally { pending(false); }
   });
-  form.addEventListener('input', () => { if (busy) return; ++generation; followup = null; $('assessment-panel').hidden = true; $('followup-panel').hidden = true; $('diagnosis-result').hidden = true; $('candidate-panel').hidden = true; });
+  form.addEventListener('input', () => { if (busy) return; ++generation; followup = null; document.body.classList.remove('report-ready'); $('assessment-panel').hidden = true; $('followup-panel').hidden = true; $('diagnosis-result').hidden = true; $('candidate-panel').hidden = true; });
+  $('print-report').addEventListener('click', () => { if (document.body.classList.contains('report-ready')) window.print(); });
   let followupBusy = false;
   $('followup-form').addEventListener('submit', async event => {
     event.preventDefault(); if (!followup || followupBusy || !$('followup-form').reportValidity()) return;
