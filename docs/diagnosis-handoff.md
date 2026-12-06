@@ -78,3 +78,10 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - Reply percentage requires positive review denominator; zero reviews are not 0% reply rate. Explicit 0 stays 0; unknown stays unknown. Review replies cannot exceed reviewed count. Coupon/query sources or periods required where entered.
 - No network calls, DB, localStorage, sharing URL parameters, automated GBP access or email sends. Inputs vanish on refresh/close. Review and use browser print/PDF to deliver manually. Not linked from customer navigation; existing preview access control unchanged.
 - Syntax and DOM checks passed: seven rows, safe rendering, blank/zero distinction, review ratio, invalid dates/ranges, missing source/period handling, editable proposals, stale print prevention and print invocation. Browser layout/PDF pagination not visually verified. Existing app unchanged.
+
+
+## Scope correction: stage-two table belongs in the application
+- User clarified that stage two is performed manually after consultation: owner extracts Google data and uses findings for sales. Homepage only explains and receives applications.
+- Removed the unnecessary stage-two-report.html / stage-two-report.js builder. No existing customer entry points linked to it.
+- Added default six-row table directly inside followup-panel: item / actual figures (to be checked after approval) / illustrative Encore proposals. Clearly labelled as scope guidance, not a completed result or promised improvement.
+- Kept three-step request/approval/free-report guide and existing contact-consent/email flow. No extra API calls or data storage.
