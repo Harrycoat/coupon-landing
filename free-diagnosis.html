@@ -460,5 +460,7 @@
 <script>
 (function(){const params=new URLSearchParams(window.location.search);const name=params.get('store');const region=params.get('region');if(name){document.getElementById('field-1').value=name.slice(0,160);document.getElementById('field-4').value=name.slice(0,160)}if(region){document.getElementById('field-2').value=region.slice(0,240)}if(params.get('step')==='2'){switchStep(2)}})();
 </script>
-</body>
+<script>
+(function(){try{const raw=sessionStorage.getItem('encore-diagnosis-contact');if(!raw)return;const record=JSON.parse(raw);sessionStorage.removeItem('encore-diagnosis-contact');if(typeof record.value!=='string'||Date.now()-record.at>1800000)return;const value=record.value.slice(0,160);if(new URLSearchParams(location.search).get('step')!=='2')return;if(value.includes('@'))document.getElementById('field-5').value=value;else document.getElementById('field-6').value=value;}catch(_){}})();
+</script></body>
 </html>
