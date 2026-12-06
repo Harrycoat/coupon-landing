@@ -70,3 +70,11 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - Matched user reference structure: dynamic rating hook, free-after-consultation subtitle, prominent three step icon cards, compact explanation, email/phone/consent, pink submit button.
 - Rating is from selected report; null rating uses search-customer headline. Cards stay three columns on normal mobile widths, stack below 360px.
 - No changes to submission API, email recipient, credentials or production. 14 mocked tests and DOM checks pass. Visual browser verification is not complete.
+
+
+## Manual stage-two report builder
+- Added stage-two-report.html and stage-two-report.js, independent staff-side template. Columns: diagnosis item / current verified figures / Encore improvement proposal.
+- Blank initial values; no invented real data, sample metrics or comparison promises. Staff enters store, real period/source, conclusion, metrics and editable suggestions. Seven rows: impressions, call clicks, directions, website clicks, separately sourced coupon clicks, queries with actual period, replies with inspected-review scope.
+- Reply percentage requires positive review denominator; zero reviews are not 0% reply rate. Explicit 0 stays 0; unknown stays unknown. Review replies cannot exceed reviewed count. Coupon/query sources or periods required where entered.
+- No network calls, DB, localStorage, sharing URL parameters, automated GBP access or email sends. Inputs vanish on refresh/close. Review and use browser print/PDF to deliver manually. Not linked from customer navigation; existing preview access control unchanged.
+- Syntax and DOM checks passed: seven rows, safe rendering, blank/zero distinction, review ratio, invalid dates/ranges, missing source/period handling, editable proposals, stale print prevention and print invocation. Browser layout/PDF pagination not visually verified. Existing app unchanged.
