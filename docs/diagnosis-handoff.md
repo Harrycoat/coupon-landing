@@ -57,3 +57,10 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - Top report CTA anchors to lower followup form; existing mail/consent flow unchanged. Reply-management status is explicitly stage-two scope subject to accessible reviews and period. No new free/no-sales-contact promises.
 - Print/PDF button invokes browser print. A4 stylesheet prints Encore analysis with source reference/calculation rubric, excludes contact forms, raw Google review/photo/metric section and controls. Page count depends on content and browser; no guaranteed two-page output.
 - Verification: 14 mocked server tests plus DOM checks for percentage, traffic-light labels, anchor, print invocation and stage-two form. Physical print/PDF pagination and new live screenshots have not been verified. Production unchanged.
+
+
+## Stage-two intake finalized
+- Primary displayed sequence: 진단 신청 → 구글 관리자 권한 수락 → 2차 정밀 진단표 무료 수령. Contact and consent form follows this prominent three-step guide.
+- User confirmed consultation followed by free stage-two diagnosis. Explain manual analysis after approval; no instant report, no all-data guarantee and no no-sales-contact promise.
+- Consent includes email/phone contact for report delivery, permission guidance and service proposals. Fixed-inbox staff email includes this consent and manual processing instructions. No automated invitation or internal metrics retrieval added.
+- Stage-two followup remains on the same preview-only branch. Existing 14 server tests and DOM interaction check pass; live stage-two submission and delivery still require confirmation in the signed-in preview.

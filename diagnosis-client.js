@@ -17,7 +17,7 @@
   }
   function render(data, lead) {
     const a = data.diagnosis.assessment;
-    $('assessment-title').textContent = a.headline; $('assessment-method').textContent = a.method;
+    $('assessment-title').textContent = a.headline; $('assessment-subtitle').textContent = a.subtitle; $('assessment-method').textContent = a.method;
     document.body.classList.add('report-ready');
     $('assessment-store').textContent = data.diagnosis.name;
     $('assessment-date').textContent = '조회 시각: ' + new Date(data.diagnosis.fetchedAt).toLocaleString('ko-KR');
@@ -38,7 +38,7 @@
     $('followup-explanation').textContent = a.nextStep;
     followup = { ...lead, followupToken: data.followupToken };
     $('followup-email').value = lead.email; $('followup-phone').value = ''; $('followup-consent').checked = false;
-    $('followup-submit').disabled = false; $('followup-status').textContent = '이메일·전화번호는 앵콜 담당자 메일로 전달됩니다. 2차 진단은 담당자가 직접 진행합니다.';
+    $('followup-submit').disabled = false; $('followup-status').textContent = '신청 정보는 앵콜 담당자에게 전달됩니다. 상담·권한 승인 후 담당자가 무료 진단서를 준비합니다.';
     $('assessment-panel').hidden = false; $('followup-panel').hidden = false;
     const d = data.diagnosis; $('report-title').textContent = d.name; $('report-time').textContent = '조회 시각: ' + new Date(d.fetchedAt).toLocaleString('ko-KR');
     const facts = [['주소', d.address], ['전화번호', d.phone], ['업종', d.category], ['평균 별점', d.rating === null ? null : '★ ' + d.rating], ['리뷰 수', d.reviewCount === null ? null : d.reviewCount.toLocaleString() + '개'], ['반환된 사진 수 (전체 아님)', d.returnedPhotoCount === null ? null : d.returnedPhotoCount + '장'], ['웹사이트', d.websiteUri], ['영업시간', d.hours.length ? d.hours.join(' / ') : (d.hasHours ? '시간 정보 제공됨' : null)]];
