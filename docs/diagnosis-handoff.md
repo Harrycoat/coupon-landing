@@ -64,3 +64,9 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - User confirmed consultation followed by free stage-two diagnosis. Explain manual analysis after approval; no instant report, no all-data guarantee and no no-sales-contact promise.
 - Consent includes email/phone contact for report delivery, permission guidance and service proposals. Fixed-inbox staff email includes this consent and manual processing instructions. No automated invitation or internal metrics retrieval added.
 - Stage-two followup remains on the same preview-only branch. Existing 14 server tests and DOM interaction check pass; live stage-two submission and delivery still require confirmation in the signed-in preview.
+
+
+## Reference layout for stage-two application
+- Matched user reference structure: dynamic rating hook, free-after-consultation subtitle, prominent three step icon cards, compact explanation, email/phone/consent, pink submit button.
+- Rating is from selected report; null rating uses search-customer headline. Cards stay three columns on normal mobile widths, stack below 360px.
+- No changes to submission API, email recipient, credentials or production. 14 mocked tests and DOM checks pass. Visual browser verification is not complete.

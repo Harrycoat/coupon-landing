@@ -35,6 +35,7 @@
     if (!a.strengths.length) $('assessment-strengths').append(el('p', '이번 공개 조회만으로 강점을 판단할 근거가 충분하지 않습니다. 기본 안내 확인부터 시작하세요.'));
     $('assessment-priorities').replaceChildren();
     a.priorities.forEach((c, i) => { const box = el('article', undefined, 'finding'); box.append(el('h3', (i + 1) + '. ' + c.title), el('p', '판단 근거: ' + c.reason, 'hint'), el('p', c.action), el('p', '앵콜 활용: ' + c.service, 'service-label')); $('assessment-priorities').append(box); });
+    $('followup-rating-hook').textContent = data.diagnosis.rating === null ? '검색한 손님,' : '별점 ' + data.diagnosis.rating + '점,';
     $('followup-explanation').textContent = a.nextStep;
     followup = { ...lead, followupToken: data.followupToken };
     $('followup-email').value = lead.email; $('followup-phone').value = ''; $('followup-consent').checked = false;
