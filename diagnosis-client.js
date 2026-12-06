@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const form = $('diagnosis-form'), submit = $('run-diagnosis'), status = $('diagnosis-status');
-  let available = false, busy = false, generation = 0;
+  let available = false, busy = false, generation = 0, followup = null;
   function el(tag, value, cls) { const n = document.createElement(tag); if (value !== undefined) n.textContent = value; if (cls) n.className = cls; return n; }
   function url(raw) { try { const u = new URL(raw); return ['http:', 'https:'].includes(u.protocol) ? u.href : null; } catch { return null; } }
   function link(raw, label) { const href = url(raw); if (!href) return el('span', label); const a = el('a', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
@@ -15,7 +15,21 @@
     if (!r.ok || !data.success) throw new Error(data.error || '매장 정보를 조회하지 못했습니다.');
     return data;
   }
-  function render(data) {
+  function render(data, lead) {
+    const a = data.diagnosis.assessment;
+    $('assessment-title').textContent = a.headline; $('assessment-method').textContent = a.method;
+    $('assessment-checks').replaceChildren();
+    for (const c of a.checks) { const box = el('div', undefined, 'metric'); box.append(el('span', c.title), el('strong', c.status), el('p', c.evidence, 'hint')); $('assessment-checks').append(box); }
+    $('assessment-strengths').replaceChildren();
+    for (const c of a.strengths) { const box = el('article', undefined, 'finding'); box.append(el('h3', c.title), el('p', c.detail), el('p', '근거: ' + c.evidence, 'hint')); $('assessment-strengths').append(box); }
+    if (!a.strengths.length) $('assessment-strengths').append(el('p', '이번 공개 조회만으로 강점을 판단할 근거가 충분하지 않습니다. 기본 안내 확인부터 시작하세요.'));
+    $('assessment-priorities').replaceChildren();
+    a.priorities.forEach((c, i) => { const box = el('article', undefined, 'finding'); box.append(el('h3', (i + 1) + '. ' + c.title), el('p', '판단 근거: ' + c.reason, 'hint'), el('p', c.action), el('p', '앵콜 활용: ' + c.service, 'service-label')); $('assessment-priorities').append(box); });
+    $('followup-explanation').textContent = a.nextStep;
+    followup = { ...lead, followupToken: data.followupToken };
+    $('followup-email').value = lead.email; $('followup-phone').value = ''; $('followup-consent').checked = false;
+    $('followup-submit').disabled = false; $('followup-status').textContent = '이메일·전화번호는 앵콜 담당자 메일로 전달됩니다. 2차 진단은 담당자가 직접 진행합니다.';
+    $('assessment-panel').hidden = false; $('followup-panel').hidden = false;
     const d = data.diagnosis; $('report-title').textContent = d.name; $('report-time').textContent = '조회 시각: ' + new Date(d.fetchedAt).toLocaleString('ko-KR');
     const facts = [['주소', d.address], ['전화번호', d.phone], ['업종', d.category], ['평균 별점', d.rating === null ? null : '★ ' + d.rating], ['리뷰 수', d.reviewCount === null ? null : d.reviewCount.toLocaleString() + '개'], ['반환된 사진 수 (전체 아님)', d.returnedPhotoCount === null ? null : d.returnedPhotoCount + '장'], ['웹사이트', d.websiteUri], ['영업시간', d.hours.length ? d.hours.join(' / ') : (d.hasHours ? '시간 정보 제공됨' : null)]];
     $('facts').replaceChildren(); for (const [label, value] of facts) { const box = el('div', undefined, 'metric'); box.append(el('span', label)); if (label === '웹사이트' && value) box.append(link(value, value)); else box.append(el('strong', value === null ? '공개 조회에서 확인되지 않음' : value)); $('facts').append(box); }
@@ -30,13 +44,13 @@
     if (!$('review-samples').childElementCount) $('review-samples').append(el('p', '표시할 수 있는 리뷰 표본이 없습니다. Google 지도 원문에서 확인해 주세요.', 'hint'));
     $('report-limitations').replaceChildren(); for (const line of d.limitations) $('report-limitations').append(el('li', line));
     $('recommendations').replaceChildren(); for (const line of d.recommendations) $('recommendations').append(el('li', line));
-    $('mail-status').textContent = data.mail.message + ' 메일에는 신청 정보와 원문 확인 링크가 포함됩니다.';
-    $('diagnosis-result').hidden = false; $('recommendation-panel').hidden = false; $('candidate-panel').hidden = true;
-    notice('선택한 매장의 공개정보를 조회했습니다. 아래에서 결과를 확인해 주세요.');
+    $('mail-status').textContent = data.mail.message + ' 메일에는 신청 정보·앵콜 개선 제안·원문 확인 링크가 포함됩니다.';
+    $('diagnosis-result').hidden = false; $('recommendation-panel').hidden = true; $('candidate-panel').hidden = true;
+    notice('앵콜 1차 진단서가 준비됐습니다. 종합 판단과 우선 개선 항목을 확인해 주세요.'); $('assessment-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   async function diagnose(candidate, lead, version) {
     if (busy) return; pending(true); notice('선택한 매장의 공개정보를 확인하고 있습니다.');
-    try { const data = await api({ ...lead, action: 'diagnose', selectionToken: candidate.selectionToken }); if (version === generation) render(data); }
+    try { const data = await api({ ...lead, action: 'diagnose', selectionToken: candidate.selectionToken }); if (version === generation) render(data, lead); }
     catch (e) { if (version === generation) notice(e.name === 'TimeoutError' ? '진단 응답이 지연되고 있습니다. 다시 시도해 주세요.' : e.message); }
     finally { pending(false); }
   }
@@ -45,7 +59,7 @@
     for (const id of ['store', 'region', 'email']) $(id).value = $(id).value.trim();
     if (!form.reportValidity()) return;
     const lead = { storeName: $('store').value, region: $('region').value, email: $('email').value, consent: $('consent').checked, website: $('website').value };
-    const version = ++generation; pending(true); $('diagnosis-result').hidden = true; $('recommendation-panel').hidden = true; $('candidate-panel').hidden = true; notice('매장을 검색하고 있습니다.');
+    const version = ++generation; followup = null; $('assessment-panel').hidden = true; $('followup-panel').hidden = true; pending(true); $('diagnosis-result').hidden = true; $('recommendation-panel').hidden = true; $('candidate-panel').hidden = true; notice('매장을 검색하고 있습니다.');
     try {
       const data = await api({ ...lead, action: 'search' }); if (version !== generation) return;
       $('candidates').replaceChildren(); $('candidate-attributions').replaceChildren();
@@ -54,7 +68,18 @@
     } catch (e) { notice(e.name === 'TimeoutError' ? '검색 응답이 지연되고 있습니다. 다시 시도해 주세요.' : e.message); }
     finally { pending(false); }
   });
-  form.addEventListener('input', () => { if (busy) return; ++generation; $('candidate-panel').hidden = true; });
+  form.addEventListener('input', () => { if (busy) return; ++generation; followup = null; $('assessment-panel').hidden = true; $('followup-panel').hidden = true; $('diagnosis-result').hidden = true; $('candidate-panel').hidden = true; });
+  let followupBusy = false;
+  $('followup-form').addEventListener('submit', async event => {
+    event.preventDefault(); if (!followup || followupBusy || !$('followup-form').reportValidity()) return;
+    const version = generation; followupBusy = true; $('followup-submit').disabled = true; $('followup-phone').disabled = true; $('followup-consent').disabled = true;
+    $('followup-status').textContent = '앵콜 담당자에게 2차 진단 신청을 보내고 있습니다.';
+    try {
+      const data = await api({ ...followup, action: 'followup', phone: $('followup-phone').value.trim(), followupConsent: $('followup-consent').checked });
+      if (version === generation) { $('followup-status').textContent = data.message; followup = null; }
+    } catch (e) { if (version === generation) { $('followup-status').textContent = e.name === 'TimeoutError' ? '응답이 지연됐습니다. 중복 신청 전 메일 수신 여부를 확인해 주세요.' : e.message; $('followup-submit').disabled = false; } }
+    finally { followupBusy = false; $('followup-phone').disabled = false; $('followup-consent').disabled = false; }
+  });
   fetch('/api/diagnosis', { cache: 'no-store', signal: AbortSignal.timeout(5000) }).then(async r => {
     if (!r.ok) throw new Error('unavailable'); const data = await r.json(); available = data.ready && data.mailReady; submit.disabled = !available; submit.textContent = available ? '우리 매장 검색하기 →' : '진단 연결 준비 중'; notice(available ? '매장을 검색하고 주소를 확인하면 화면에서 진단 결과를 볼 수 있습니다.' : '무료 진단 연결을 준비 중입니다. 아직 신청 정보는 전송되지 않습니다.');
   }).catch(() => { submit.disabled = true; submit.textContent = '진단 연결 준비 중'; notice('무료 진단 연결을 준비 중입니다. 아직 신청 정보는 전송되지 않습니다.'); });

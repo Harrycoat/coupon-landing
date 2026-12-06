@@ -22,3 +22,43 @@ test('only confirmed choice is diagnosed; public facts and fixed-inbox email ada
 test('mail failure preserves successful on-screen result and never claims delivery', async () => { const h = harness({ sendMail: async () => { throw new Error('SMTP error with secret'); } }); const token = (await h.run({ ...lead, action: 'search' })).body.candidates[0].selectionToken; const r = await h.run({ ...lead, action: 'diagnose', selectionToken: token }); assert.equal(r.code, 200); assert.equal(r.body.mail.status, 'failed'); assert(r.body.diagnosis); assert(!JSON.stringify(r.body).includes('SMTP error')); });
 test('missing values are unknown, empty hours are not configured, and unsafe URLs are rejected', () => { const d = makeDiagnosis({ id: 'test', regularOpeningHours: {}, websiteUri: 'javascript:alert(1)' }, 1000000); assert.equal(d.rating, null); assert.equal(d.reviewCount, null); assert.equal(d.returnedPhotoCount, null); assert.equal(d.hasHours, false); assert.equal(d.hasWebsite, false); assert.equal(d.websiteUri, null); assert(d.recommendations.length); assert.equal(d.score, undefined); });
 test('mail contains applicant information and source reference, not Google review or metric snapshots', () => { const d = makeDiagnosis(detail, 1000000); const m = mailText(lead, d); assert(m.includes(lead.email)); assert(m.includes(candidate.id)); assert(!m.includes('onerror')); assert(!m.includes('4.6')); });
+test('assessment distinguishes existing website, missing basics and low review samples without invented rankings', () => {
+  const full = makeDiagnosis(detail, 1000000).assessment;
+  assert(full.headline.includes('기본 안내는 갖춰져'));
+  assert.equal(full.priorities.length, 3);
+  assert(full.strengths.some(x => x.title === '홈페이지 연결'));
+  assert(!full.priorities.some(x => x.title === '홈페이지 연결'));
+  const missing = makeDiagnosis({ id: 'test' }, 1000000).assessment;
+  assert(missing.headline.includes('기본 안내'));
+  assert(missing.priorities.every(x => x.reason.includes('확인하지 못했')));
+  const low = makeDiagnosis({ ...detail, reviews: [{ rating: 1 }] }, 1000000).assessment;
+  assert(low.priorities.some(x => x.title === '낮은 평가 리뷰 후속 확인'));
+  assert(low.method.includes('Google 공식 점수'));
+});
+test('followup requires report signature and contact consent; sends contact mail without additional Google calls', async () => {
+  const h = harness();
+  const selected = (await h.run({ ...lead, action: 'search' })).body.candidates[0].selectionToken;
+  const report = (await h.run({ ...lead, action: 'diagnose', selectionToken: selected })).body;
+  const body = { ...lead, action: 'followup', followupToken: report.followupToken, phone: '(661) 555-0100', followupConsent: true };
+  assert.equal((await h.run({ ...body, followupConsent: false })).code, 400);
+  assert.equal((await h.run({ ...body, phone: 'abc' })).code, 400);
+  assert.equal((await h.run({ ...body, followupToken: selected })).code, 400);
+  assert.equal((await h.run({ ...body, email: 'another@example.test' })).code, 400);
+  assert.equal((await h.run(body)).code, 200);
+  assert.equal(h.calls.length, 2);
+  assert.equal(h.mail.length, 2);
+  assert.equal(h.mail[1][0].stage2, true);
+  assert.equal(h.mail[1][0].phone, body.phone);
+  assert(mailText(h.mail[1][0], h.mail[1][1]).includes('업주의 승인 후'));
+  assert(mailText(lead, report.diagnosis).includes('앵콜 자체 진단 의견'));
+});
+test('followup SMTP failure is not reported as successful application', async () => {
+  let fail = false;
+  const h = harness({ sendMail: async () => { if (fail) throw new Error('private SMTP error'); } });
+  const selected = (await h.run({ ...lead, action: 'search' })).body.candidates[0].selectionToken;
+  const report = (await h.run({ ...lead, action: 'diagnose', selectionToken: selected })).body;
+  fail = true;
+  const r = await h.run({ ...lead, action: 'followup', followupToken: report.followupToken, phone: '6615550100', followupConsent: true });
+  assert.equal(r.code, 502); assert.equal(r.body.success, false);
+  assert(!JSON.stringify(r.body).includes('private SMTP'));
+});

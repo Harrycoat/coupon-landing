@@ -40,3 +40,12 @@ encore-backend, 관리자 로그인, 기존 Google 관리 연동, 매장 DB, 예
 - https://developers.google.com/maps/documentation/places/web-service/policies
 - https://developers.google.com/maps/documentation/places/web-service/usage-and-billing
 - https://nodemailer.com/smtp
+
+
+## Encore first-stage assessment update
+- Added lib/assessment.cjs: deterministic evidence-based Encore interpretation, strengths, three priorities and matched service suggestions. No new AI provider or paid lookup. No fabricated Google score/rank/ROI.
+- Result page leads with assessment and stage-two service-consultation form. Removed Olympic Golf sample link from results footer.
+- Followup action accepts signed one-hour report token, original applicant email, phone and explicit contact consent. Sends to fixed Encore inbox, no DB and no extra Google call. Disabled after successful response in current page; cross-session replay/global rate limiting remains a launch concern.
+- Stage-one notification now includes Encore action recommendations; Google raw review text/photo/metric snapshots remain excluded. This is not a full emailed copy of the on-screen Google dataset.
+- Existing live lookup and SMTP delivery were confirmed by user screenshots before this update. New assessment/followup paths verified by 13 mocked server tests and mocked DOM interaction checks; live stage-two delivery still needs verification.
+- Production remains unchanged. Preview envs include Places key, signing secret, SMTP settings and branch-specific DIAGNOSIS_ENABLED. No credential values recorded.
