@@ -216,7 +216,19 @@
     }
 
     .hidden { display: none; }
-  button{font:inherit}.form-group .check-item{display:flex;margin:0}.step-tab:focus-visible{outline:3px solid #93c5fd}@media(max-width:480px){header{padding:14px;gap:10px;flex-wrap:wrap}.step-tabs,.check-list{grid-template-columns:1fr}.metric-row{gap:12px;flex-wrap:wrap}.card{padding:18px}.preview-header{gap:10px;flex-wrap:wrap}}</style>
+  button{font:inherit}.form-group .check-item{display:flex;margin:0}.step-tab:focus-visible{outline:3px solid #93c5fd}@media(max-width:480px){header{padding:14px;gap:10px;flex-wrap:wrap}.step-tabs,.check-list{grid-template-columns:1fr}.metric-row{gap:12px;flex-wrap:wrap}.card{padding:18px}.preview-header{gap:10px;flex-wrap:wrap}}
+/* Centered application flow: application followed by the report preview. */
+.container{width:100%;max-width:760px;padding:36px 20px 64px}
+.main-grid{display:flex;flex-direction:column;gap:24px;min-width:0}
+.main-grid>.card{width:100%;min-width:0;padding:28px}
+.step-tabs{width:100%;grid-template-columns:1fr 1fr;gap:12px}
+.step-tab{min-width:0;width:100%;appearance:none}
+.step-tab h3{font-size:1rem}.step-tab p{font-size:.82rem}
+.form-group input[type=checkbox],input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;padding:0;accent-color:var(--primary)}
+.form-group .check-item{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:12px;font-size:.85rem;font-weight:500;line-height:1.5}
+.metric-row{gap:16px}.metric-row>span:last-child{text-align:right}
+@media(max-width:580px){.container{padding:24px 14px 48px}.step-tabs{grid-template-columns:1fr}.main-grid>.card{padding:20px}.hero h1{font-size:1.5rem}.check-list{grid-template-columns:1fr}.metric-row{flex-wrap:wrap}.metric-row>span:last-child{text-align:left}}
+</style>
 </head>
 <body>
 
@@ -236,14 +248,14 @@
     </section>
 
     <!-- 1차 / 2차 전환 탭 -->
-    <button type="button" class="step-tabs">
-      <div class="step-tab active" id="tab-1" onclick="switchStep(1)">
+    <div class="step-tabs">
+      <button type="button" class="step-tab active" id="tab-1" onclick="switchStep(1)">
         <span class="tag tag-1">STEP 1 · 권한 불필요</span>
         <h3>1차 무료 매장 건강검진 신청</h3>
         <p>상호와 위치로 공개정보 및 주변 경쟁점을 확인합니다</p>
       </button>
       <button type="button" class="step-tab" id="tab-2" onclick="switchStep(2)">
-        <span class="tag tag-2">STEP 2 · 관리자 초대 수락</span>
+        <span class="tag tag-2">STEP 2 · 관리 권한 승인</span>
         <h3>2차 내부 트래픽 정밀 진단</h3>
         <p>앵콜의 관리 권한 요청을 승인한 뒤 내부 실적 진단</p>
       </button>
