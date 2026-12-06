@@ -457,5 +457,8 @@
       }
     }
   </script>
+<script>
+(function(){const params=new URLSearchParams(window.location.search);const name=params.get('store');const region=params.get('region');if(name){document.getElementById('field-1').value=name.slice(0,160);document.getElementById('field-4').value=name.slice(0,160)}if(region){document.getElementById('field-2').value=region.slice(0,240)}if(params.get('step')==='2'){switchStep(2)}})();
+</script>
 </body>
 </html>
