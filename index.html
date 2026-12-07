@@ -89,6 +89,59 @@
 .phone-offer{font-size:8px;padding:3px}.phone-tile{font-size:8px;margin:4px 6px;padding:4px 6px}.ara{height:280px;width:55%;max-width:220px;left:0}
 .mobile-actions{padding:8px 9px max(8px,env(safe-area-inset-bottom));gap:8px}.mobile-actions .btn{min-height:39px;padding:8px;font-size:12px;border-radius:15px}
 }
+
+/* Store examples and diagnosis flow matched to the supplied lower-section reference. */
+#store-samples{padding:36px 0 22px;background:linear-gradient(#fff5f9,#fff)}
+#store-samples>.wrap{max-width:720px}
+#store-samples .section-title{margin-bottom:24px}
+#store-samples .section-title h2{font-size:29px;line-height:1.4;letter-spacing:-.8px}
+#store-samples .section-title p{max-width:620px;margin:12px auto 0;font-size:16px;color:#30333c}
+#store-samples .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#store-samples .store{display:flex;flex-direction:column;border:0;border-radius:20px;box-shadow:0 10px 24px #17203310}
+#store-samples .store-visual{min-height:220px;padding:24px;isolation:isolate}
+#store-samples .store-visual strong,#store-samples .store-visual small{position:relative;z-index:1}
+#store-samples .tmart{background:linear-gradient(115deg,#122334,#344e67)}
+#store-samples .amen{background:linear-gradient(115deg,#6e092d,#8e1740)}
+#store-samples .amen strong{line-height:.98}
+.sample-shirt{position:absolute;width:53%;height:86%;right:-9px;bottom:-10px;opacity:.42;transform:rotate(-12deg);z-index:0}
+.amen-products{position:absolute;right:12px;bottom:17px;display:flex;align-items:flex-end;gap:6px;opacity:.9;z-index:0}
+.amen-products i{display:block;width:25px;height:45px;border-radius:6px;background:linear-gradient(90deg,#cb9c8e,#f8d5c2,#cf9c91);position:relative}
+.amen-products i:before{content:'';position:absolute;top:-9px;left:6px;width:13px;height:12px;background:#3b282e;border-radius:3px}
+.amen-products i:nth-child(2){height:69px;width:20px;border-radius:3px}
+.amen-products i:nth-child(3){height:39px;width:29px;border-radius:9px}
+#store-samples .store-body{display:flex;flex-direction:column;flex:1;padding:18px}
+#store-samples .store-body h3{font-size:16px;line-height:1.4;letter-spacing:-.35px;margin:0 0 7px}
+#store-samples .store-body p{font-size:14px;line-height:1.6;color:#333a44;flex:1;margin-bottom:15px}
+#store-samples .store-body .outline{min-height:40px;padding:8px 6px;font-size:14px;white-space:nowrap;border:1px solid #a8587c;border-radius:12px;color:#a51e58;box-shadow:0 1px 4px #8d285b12}
+#store-samples .after-samples{margin-top:22px}
+#store-samples .after-samples p{font-size:14px;margin:0 0 17px;color:#343942}
+#store-samples .after-samples>.btn{display:flex;width:100%;min-height:45px;border:1px solid #a8587c;border-radius:12px;font-size:17px;color:#a51e58}
+.flow-section{padding:0 0 30px;background:white}
+.flow-section .flow{max-width:720px;background:#ffecdf;border:0;border-radius:20px;padding:22px 18px}
+.flow-steps{gap:10px;font-size:15px}.flow-steps b{font-size:24px}.flow p{font-size:14px;color:#333a44;line-height:1.7}.flow .browse-link{font-size:15px;color:#172033;margin-top:16px}
+@media(max-width:680px){
+#store-samples{padding:24px 0 18px}
+#store-samples>.wrap,.flow-section .wrap{width:calc(100% - 40px)}
+#store-samples .section-title{margin-bottom:23px}
+#store-samples .section-title h2{font-size:23px;line-height:1.4}
+#store-samples .section-title p{font-size:14px;line-height:1.6;margin-top:10px}
+#store-samples .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#store-samples .store{border-radius:16px}
+#store-samples .store-visual{min-height:145px;padding:17px 14px}
+#store-samples .store-visual strong{font-size:25px}#store-samples .store-visual small{font-size:11px;margin-top:6px}
+#store-samples .amen strong{font-size:24px}.amen-products{right:8px;bottom:12px;gap:4px}
+.amen-products i{width:17px;height:29px}.amen-products i:before{width:9px;height:9px;left:4px;top:-7px}.amen-products i:nth-child(2){height:43px;width:14px}.amen-products i:nth-child(3){height:27px;width:19px}
+#store-samples .store-body{padding:13px 12px 14px}
+#store-samples .store-body h3{font-size:12px;line-height:1.4;letter-spacing:-.4px;margin-bottom:6px}
+#store-samples .store-body p{font-size:12px;line-height:1.5;margin-bottom:12px}
+#store-samples .store-body .outline{font-size:12px;min-height:33px;padding:6px 3px;border-radius:10px}
+#store-samples .after-samples{margin-top:19px}
+#store-samples .after-samples p{font-size:12px;margin-bottom:15px}
+#store-samples .after-samples>.btn{min-height:39px;font-size:15px;padding:7px}
+.flow-section .flow{padding:17px 13px;border-radius:19px}.flow-steps{font-size:11px;gap:7px;white-space:nowrap}.flow-steps b{font-size:21px}
+.flow p{font-size:12px;margin-top:13px}.flow .browse-link{font-size:13px}
+}
+@media(max-width:360px){#store-samples .store-body{padding:11px 8px}#store-samples .store-body .outline{font-size:10.5px}#store-samples .store-visual{padding:14px 10px;min-height:135px}#store-samples .store-visual strong{font-size:22px}.flow-steps{font-size:10px;gap:5px}}
 </style>
 </head>
 <body>
@@ -96,7 +149,7 @@
 <main id="top"><section class="hero" aria-labelledby="main-title"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow" aria-label="Google Business Profile 에이전시 - 앵콜"><span class="agency-product" aria-hidden="true"><span class="google-colors"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span> Business Profile</span><span class="agency-suffix" aria-hidden="true">에이전시 - 앵콜</span></div><h1 id="main-title"><span class="headline-line">온라인 손님들을 우리 가게로,</span><br><em>앵콜이 연결해 드립니다.</em></h1><p class="lead">구글 검색 노출 진단부터 QR 쿠폰이 담긴 전용 홈페이지까지,<br><strong>AI 비서 아라(Ara)와 30초 만에 시작하세요.</strong></p>
 <div class="start-card" id="diagnosis"><h2 class="start-title">30초 무료 매장 노출 진단</h2><div id="start-panel" aria-label="1차 무료 진단 시작"><form id="diagnosis-start" action="/free-diagnosis.html" method="get"><div class="field"><label for="store-name">상호명</label><input id="store-name" name="store" placeholder="가게 이름을 입력하세요 (예: Amen Beauty Supply)" required maxlength="160" autocomplete="organization"></div><div class="field"><label for="store-region">지역</label><input id="store-region" name="region" placeholder="도시 또는 주소 (예: Bakersfield, CA)" required maxlength="240" autocomplete="address-level2"></div><div class="field"><label for="lead-email">이메일</label><input id="lead-email" type="email" placeholder="진단 리포트를 받을 이메일 주소 입력" required maxlength="254" autocomplete="email"></div><button class="btn primary" id="diagnosis-submit" type="submit">우리 가게 무료 진단받기 →</button></form><a class="browse-link" href="#store-samples">샘플 매장 홈페이지 먼저 구경하기 →</a></div></div></div>
 <div class="showroom"><h2 class="showroom-title">우리 가게 전용 홈페이지 + AI 비서 아라</h2><div class="industries" role="group" aria-label="업종별 홈페이지 예시"><button type="button" data-industry="beauty" aria-pressed="true">♧ 뷰티·소매점</button><button type="button" data-industry="salon" aria-pressed="false">✂ 미용실·네일</button><button type="button" data-industry="food" aria-pressed="false">☕ 음식점·카페</button><button type="button" data-industry="golf" aria-pressed="false">⚑ 골프샵·레슨</button><button type="button" data-industry="wellness" aria-pressed="false">♧ 필라테스·피부</button></div><p id="industry-status" class="industry-status" aria-live="polite">뷰티·소매점 홈페이지 예시</p><div class="scene" aria-label="아라와 매장 홈페이지 예시"><span class="sample-label">홈페이지 예시</span><div class="phone" aria-hidden="true"><div class="phone-top"></div><div class="phone-head" id="phone-preview-title">Amen<br>Beauty<br>Supply<small>매장 홈페이지 미리보기</small></div><div class="beauty-art"><i class="bottle"></i><i class="bottle"></i><i class="bottle"></i></div><div class="phone-offer">행사·QR 쿠폰 안내</div><div class="phone-tile" id="phone-preview-first">매장 소식　 ›</div><div class="phone-tile" id="phone-preview-second">상품 안내　 ›</div><div class="phone-tile">아라에게 1:1 문의하기　 ›</div></div><img class="ara" src="/ara-robot.svg" alt="손을 흔들며 인사하는 AI 비서 아라" width="640" height="960"></div></div></div></section>
-<section class="section" id="store-samples"><span id="demo" aria-hidden="true"></span><div class="wrap"><div class="section-title"><h2>우리 매장 홈페이지, 먼저 구경하세요</h2><p>상품과 매장 소식이 고객에게 어떻게 보이는지 확인해 보세요.</p></div><div class="store-grid"><article class="store"><div class="store-visual tmart"><strong>T-MART</strong><small>Pro Club Outlet</small><div class="shirts" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="store-body"><h3>T-MART Pro Club Outlet</h3><p>의류 매장의 상품과 소식을 둘러보세요.</p><a class="btn outline" href="https://tmart.encoremarketingsystem.com/" target="_blank" rel="noopener noreferrer">T-MART 구경하기 ↗</a></div></article><article class="store"><div class="store-visual amen"><strong>Amen<br>Beauty Supply</strong><small>뷰티 매장 홈페이지</small></div><div class="store-body"><h3>아멘뷰티 서플라이</h3><p>뷰티 매장의 추천 상품과 소식을 둘러보세요.</p><a class="btn outline" href="https://amenbeautysupply.encoremarketingsystem.com/" target="_blank" rel="noopener noreferrer">아멘뷰티 구경하기 ↗</a></div></article></div><div class="after-samples" id="apply"><p>현재 운영 중인 매장 홈페이지 참고 사례</p><a class="btn outline" href="https://demo.encoremarketingsystem.com/apply">우리 매장 홈페이지 신청하기 →</a></div></div></section>
+<section class="section" id="store-samples"><span id="demo" aria-hidden="true"></span><div class="wrap"><div class="section-title"><h2>우리 매장 홈페이지, 먼저 구경하세요</h2><p>상품과 매장 소식이 고객에게 어떻게 보이는지 확인해 보세요.</p></div><div class="store-grid"><article class="store"><div class="store-visual tmart"><strong>T-MART</strong><small>Pro Club Outlet</small><svg class="sample-shirt" aria-hidden="true" viewBox="0 0 120 150"><path d="M34 8 11 25 1 58 22 69 28 50 25 146H97L94 50 100 69 120 58 109 25 84 8 61 2Z" fill="#b8c7d8"/><path d="m35 8 26 29L84 8 73 4 61 17 47 4Z" fill="#53677d"/><path d="m35 8-6 23 20 11 12-25L72 42 92 29 84 8" fill="none" stroke="#53677d" stroke-width="5"/><path d="M61 37v108" stroke="#53677d" stroke-width="5"/><circle cx="68" cy="55" r="2.5" fill="#53677d"/><circle cx="68" cy="76" r="2.5" fill="#53677d"/></svg></div><div class="store-body"><h3>T-MART Pro Club Outlet</h3><p>의류 매장의 상품과 소식을 둘러보세요.</p><a class="btn outline" href="https://tmart.encoremarketingsystem.com/" target="_blank" rel="noopener noreferrer">T-MART 구경하기 ↗</a></div></article><article class="store"><div class="store-visual amen"><strong>Amen<br>Beauty<br>Supply</strong><small>뷰티 매장 홈페이지</small><div class="amen-products" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="store-body"><h3>아멘뷰티 서플라이</h3><p>뷰티 매장의 추천 상품과 소식을 둘러보세요.</p><a class="btn outline" href="https://amenbeautysupply.encoremarketingsystem.com/" target="_blank" rel="noopener noreferrer">아멘뷰티 구경하기 ↗</a></div></article></div><div class="after-samples" id="apply"><p>현재 운영 중인 매장 홈페이지 참고 사례</p><a class="btn outline" href="https://demo.encoremarketingsystem.com/apply">우리 매장 홈페이지 신청하기 →</a></div></div></section>
 <section class="section flow-section" id="flow" aria-label="진단 진행 순서"><div class="wrap flow"><div class="flow-steps"><span>매장명·지역·이메일 입력</span><b aria-hidden="true">→</b><span>화면에서 결과 확인</span></div><p>신청 정보와 진단 결과는 앵콜 담당자 메일로 전달되어 후속 상담에 활용됩니다.</p><p><a class="browse-link" href="/diagnosis-sample.html">1차 진단서 샘플 보기 →</a></p></div></section>
 <section class="section services" id="services"><span id="features" aria-hidden="true"></span><div class="wrap"><div class="section-title"><h2>진단 이후의 관리도 앵콜과 함께</h2><p>매장 상황에 맞는 관리 방법을 함께 정리합니다.</p></div><div class="service-grid"><article class="service"><h3>Google 프로필 관리</h3><p>매장 기본정보와 공개 프로필을 점검합니다.</p></article><article class="service"><h3>리뷰·매장 소식</h3><p>리뷰 답글 초안과 매장 소식을 준비합니다.</p></article><article class="service"><h3>QR·쿠폰</h3><p>상품과 혜택을 모바일 매장으로 연결합니다.</p></article><article class="service"><h3>AI 비서 아라</h3><p>고객 응대와 매장 운영을 돕습니다.</p></article></div><p style="text-align:center;margin:25px 0 0"><a class="browse-link" href="/sushi-demo.html">기존 기능 체험하기 →</a></p></div></section></main>
 <footer class="footer"><div class="wrap footer-in"><div><a class="brand" href="#top"><span>♥</span>Encore</a><br><span class="footer-agency" aria-label="Google Business Profile 에이전시 - 앵콜"><span class="google-colors" aria-hidden="true"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span><span aria-hidden="true"> Business Profile 에이전시 - 앵콜</span></span></div><div><a href="mailto:harry@encoremarketingsystem.com">harry@encoremarketingsystem.com</a> · <a href="tel:+16613737950">661-373-7950</a><br><a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/opt-in.html">SMS Opt-In</a></div></div></footer><div class="mobile-actions"><a class="btn primary" href="#diagnosis">무료 진단</a><a class="btn outline" href="#store-samples">홈페이지 구경</a></div>
