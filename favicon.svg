@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Encore</title>
+  <rect width="96" height="96" rx="18" fill="#101b36"/>
+  <path d="M27 22h43v12H40v9h26v12H40v10h30v12H27z" fill="#ffffff"/>
+  <path d="M27 82h43" stroke="#dfbd55" stroke-width="4" stroke-linecap="round"/>
+</svg>
